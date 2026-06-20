@@ -1,0 +1,7 @@
+# Large raster assets are intentionally not committed.
+# TODO: move these files to a CDN and update local references.
+assets/**/*.png
+assets/**/*.jpg
+assets/**/*.jpeg
+assets/**/*.webp
+assets/**/*.gif

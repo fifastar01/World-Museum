@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>世界博物馆策展骨架</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f2f5f9;
+      --text: #172033;
+      --muted: #667085;
+      --border: #d9dee8;
+      --blue: #2563eb;
+      --green: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --ink: #0f172a;
+      --code: #eef2ff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --sidebar: 300px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      background: #0f172a;
+      color: #dbe4f0;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 4px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #059669 55%, #d97706);
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      line-height: 1.25;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #9aa8bd;
+    }
+
+    .search {
+      width: 100%;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      padding: 0 12px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .search::placeholder {
+      color: #98a2b3;
+    }
+
+    .nav-group {
+      margin: 16px 0 8px;
+      color: #8fb0d6;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .sidebar nav a {
+      display: block;
+      color: #c9d4e5;
+      font-size: 14px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      height: 58px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 34px;
+      background: rgba(247, 248, 251, 0.9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar strong {
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    button:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .content {
+      max-width: 1040px;
+      padding: 38px 44px 90px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.32;
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      margin: 0 0 14px;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin: 52px 0 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 22px;
+      margin: 30px 0 10px;
+    }
+
+    h4 {
+      font-size: 17px;
+      margin: 20px 0 8px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    .lead {
+      font-size: 19px;
+      max-width: 820px;
+      color: #344054;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #344054;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin: 18px 0;
+    }
+
+    .callout {
+      border-left: 4px solid var(--blue);
+      background: #eff6ff;
+      padding: 16px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+    }
+
+    .callout.green {
+      border-color: var(--green);
+      background: #ecfdf5;
+    }
+
+    .callout.amber {
+      border-color: var(--amber);
+      background: #fffbeb;
+    }
+
+    .callout.rose {
+      border-color: var(--rose);
+      background: #fff1f2;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .stat b {
+      display: block;
+      color: var(--blue);
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .principles {
+      counter-reset: principle;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .principle {
+      counter-increment: principle;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .principle::before {
+      content: counter(principle, decimal-leading-zero);
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .hall {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0;
+      margin: 20px 0;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .hall summary {
+      cursor: pointer;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 16px;
+      padding: 18px 20px;
+      align-items: center;
+      background: linear-gradient(90deg, #ffffff, #f8fafc);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hall summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .hall-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: var(--blue);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .hall:nth-of-type(3n + 1) .hall-num {
+      background: var(--green);
+    }
+
+    .hall:nth-of-type(3n + 2) .hall-num {
+      background: var(--amber);
+    }
+
+    .hall:nth-of-type(3n) .hall-num {
+      background: var(--rose);
+    }
+
+    .hall-title {
+      min-width: 0;
+    }
+
+    .hall-title h3 {
+      margin: 0 0 4px;
+      font-size: 21px;
+    }
+
+    .hall-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hall-body {
+      padding: 18px 22px 22px;
+    }
+
+    .hall-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .tagline {
+      color: var(--ink);
+      font-weight: 700;
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .mini-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .mini-list li {
+      margin: 5px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      vertical-align: top;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .quote {
+      font-size: 20px;
+      line-height: 1.6;
+      color: var(--ink);
+      border-left: 4px solid var(--green);
+      padding-left: 18px;
+      margin: 22px 0;
+      font-weight: 700;
+    }
+
+    .source-list {
+      columns: 2;
+      column-gap: 28px;
+      padding-left: 18px;
+    }
+
+    .source-list li {
+      break-inside: avoid;
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    code {
+      background: var(--code);
+      color: #3730a3;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        max-height: 72vh;
+      }
+
+      .topbar {
+        padding: 0 18px;
+      }
+
+      .content {
+        padding: 24px 18px 64px;
+      }
+
+      .grid.two,
+      .grid.three,
+      .hall-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .source-list {
+        columns: 1;
+      }
+    }
+
+    @media print {
+      .sidebar,
+      .topbar,
+      .actions {
+        display: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .content {
+        max-width: none;
+        padding: 0;
+      }
+
+      .hall {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">WM</div>
+        <div>
+          <h1>世界博物馆</h1>
+          <p>去重整理 · 策展骨架 · GitBook 单页</p>
+        </div>
+      </div>
+      <input class="search" id="navSearch" type="search" placeholder="搜索目录..." />
+      <nav id="sidebarNav">
+        <div class="nav-group">总览</div>
+        <a href="#overview">项目概览</a>
+        <a href="#dedupe">去重结果</a>
+        <a href="#thesis">核心命题</a>
+        <a href="#ontology">策展 Ontology</a>
+        <a href="#structure">全馆结构</a>
+        <div class="nav-group">十个展厅</div>
+        <a href="#hall-01">01 工具</a>
+        <a href="#hall-02">02 农业</a>
+        <a href="#hall-03">03 国家</a>
+        <a href="#hall-04">04 宗教</a>
+        <a href="#hall-05">05 战争</a>
+        <a href="#hall-06">06 贸易</a>
+        <a href="#hall-07">07 艺术</a>
+        <a href="#hall-08">08 科学</a>
+        <a href="#hall-09">09 资本</a>
+        <a href="#hall-10">10 未来</a>
+        <div class="nav-group">附录</div>
+        <a href="#treasures">20 条文明线索</a>
+        <a href="#routes">文明时间轴</a>
+        <a href="#next">下一步</a>
+        <a href="#sources">来源链接</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <strong>世界博物馆策展骨架</strong>
+        <div class="actions">
+          <button id="expandAll" type="button">展开展厅</button>
+          <button id="collapseAll" type="button">收起展厅</button>
+        </div>
+      </div>
+
+      <article class="content">
+        <header class="hero" id="overview">
+          <div class="eyebrow">From Fire To Starship</div>
+          <h1>从火种到星舰：人类如何成为文明物种</h1>
+          <p class="lead">这份文件把 11 个 ChatGPT 分享页中的重复讨论压缩为一个可浏览的策展骨架。它不是逐字转录，而是把反复出现的主题、展厅结构、核心命题和可执行的展陈框架整理成 GitBook 风格的单页文档。</p>
+          <div class="meta-row">
+            <span class="pill">11 个分享页</span>
+            <span class="pill">121 条抽取消息</span>
+            <span class="pill">41 条唯一消息</span>
+            <span class="pill">10 个展厅</span>
+            <span class="pill">1 个共同母本</span>
+          </div>
+        </header>
+
+        <section id="dedupe">
+          <h2>去重结果</h2>
+          <div class="grid three">
+            <div class="stat">
+              <b>121</b>
+              <span>从 11 个分享页抽取出的用户/助手消息数。</span>
+            </div>
+            <div class="stat">
+              <b>41</b>
+              <span>按规范化文本做精确去重后的唯一消息数。</span>
+            </div>
+            <div class="stat">
+              <b>8</b>
+              <span>在所有分享页中重复出现的共同母本消息。</span>
+            </div>
+          </div>
+          <div class="callout green">
+            <strong>合并方式：</strong>所有链接都重复包含“大英博物馆如何讲世界史”和“人类文明博物馆总框架”两段共同讨论；第 1 到第 10 个分链接分别新增一个展厅展开。因此整理时保留一份共同母本，再追加十个分厅的独有内容。
+          </div>
+          <p>删除或压缩的内容包括：重复的大英博物馆介绍、重复的十厅总框架、图片占位符、引用噪声、每段结尾的“高信息量问题”提示，以及同义重复的铺垫段。</p>
+        </section>
+
+        <section id="thesis">
+          <h2>核心命题</h2>
+          <p class="quote">人类文明不是“伟大文物”的集合，而是人类反复解决能量、信息、组织、信任、暴力、交换、身份、知识、资本和边界问题的历史。</p>
+          <div class="principles">
+            <div class="principle">
+              <div>
+                <h3>不用地域分馆作为第一层</h3>
+                <p>不做“埃及厅、中国厅、希腊厅、欧洲厅”的并列陈列，而用文明机制组织展厅。地域和时代作为案例进入机制之中。</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div>
+                <h3>物品是证据，不是主角</h3>
+                <p>展品负责提供物证阻力，策展负责把物品之间的关系显影。避免“镇馆之宝幻灯片”。</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div>
+                <h3>叙事要强，但不能变成宣传片</h3>
+                <p>真正高级的策展是三角形：物证的阻力、叙事的方向、Ontology 的结构。只有叙事会滑向单线宣传，只有物品会滑向寻宝式陈列。</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div>
+                <h3>每厅都要有反直觉结论</h3>
+                <p>比如农业不是单纯进步，国家不是只有皇帝和疆域，宗教不是迷信陈列，战争不是武器秀，现代文明的镇馆之宝可能是一张铁路时刻表或一个集装箱。</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div>
+                <h3>世界博物馆应是网络，而不是中心</h3>
+                <p>未来形态不是“一个中心收藏世界”，而是分布式人类文明博物馆：实体馆、数字孪生、原属地叙事、归还伦理和全球知识图谱共同组成。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ontology">
+          <h2>策展 Ontology</h2>
+          <div class="panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>层级</th>
+                  <th>定义</th>
+                  <th>在网站中的呈现</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Object 物</td>
+                  <td>手斧、泥板、星盘、铁路时刻表、集装箱、AI 芯片等。</td>
+                  <td>展品卡片、高清图、来源、争议、关联节点。</td>
+                </tr>
+                <tr>
+                  <td>Context 上下文</td>
+                  <td>生产方式、原属社群、交易路径、制度背景、伦理争议。</td>
+                  <td>每件展品旁的“为什么重要”“谁拥有解释权”。</td>
+                </tr>
+                <tr>
+                  <td>Relation 关系</td>
+                  <td>物与物之间的因果、类比、冲突和转译。</td>
+                  <td>知识图谱、跨厅跳转、比较视图。</td>
+                </tr>
+                <tr>
+                  <td>Narrative 路径</td>
+                  <td>观众被引导穿过一组关系，获得文明机制的理解。</td>
+                  <td>3 小时路线、深度路线、主题路线。</td>
+                </tr>
+                <tr>
+                  <td>Question 问题</td>
+                  <td>每厅必须回答一个人类共同问题。</td>
+                  <td>展厅首页的大问题、出口墙、互动提问。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="structure">
+          <h2>全馆结构</h2>
+          <p>全馆按“人类能力如何被外包、放大、制度化、网络化，并最终越过自身边界”展开。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>展厅</th>
+                <th>核心机制</th>
+                <th>观众应带走的问题</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>身体之外的身体</td><td>工具与能力外包</td><td>人什么时候不再只靠身体？</td></tr>
+              <tr><td>02</td><td>定居的代价</td><td>农业、剩余与锁定</td><td>文明为什么从土地、粮仓和疾病开始？</td></tr>
+              <tr><td>03</td><td>看不见的笼子</td><td>记录、法律与国家后台</td><td>国家如何把世界变得可读、可算、可征收？</td></tr>
+              <tr><td>04</td><td>神圣秩序</td><td>意义基础设施</td><td>人类为什么不断制造神圣秩序？</td></tr>
+              <tr><td>05</td><td>可管理的暴力</td><td>战争、帝国与边疆</td><td>文明如何扩大并合法化暴力？</td></tr>
+              <tr><td>06</td><td>连接世界</td><td>贸易、货币、海洋与全球化</td><td>人类越强大，为什么越依赖远方？</td></tr>
+              <tr><td>07</td><td>镜子、面具与自我</td><td>艺术、身份与形象技术</td><td>谁有资格被表现？脸属于谁？</td></tr>
+              <tr><td>08</td><td>自然成为公式</td><td>科学、测量、模型与工程化</td><td>自然如何从神话变成可计算对象？</td></tr>
+              <tr><td>09</td><td>被调度的人</td><td>机器、资本、媒体、消费与数据</td><td>现代社会如何把普通人接入可调度系统？</td></tr>
+              <tr><td>10</td><td>边界之外</td><td>地球、自毁、生命、智能和宇宙边界</td><td>人类获得神力之后，是否还能治理自己？</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section aria-label="十个展厅">
+          <h2>十个展厅骨架</h2>
+
+          <details class="hall" id="hall-01" open>
+            <summary>
+              <span class="hall-num">01</span>
+              <span class="hall-title">
+                <h3>身体之外的身体</h3>
+                <p>工具、火、材料、机器与智能外包</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：人类之所以成为人类，不是因为身体更强，而是因为不断把身体能力外包给工具、材料、能量和机器。</div>
+                  <h4>单元骨架</h4>
+                  <ul class="mini-list">
+                    <li>刀刃：手变成可编程工具。</li>
+                    <li>火：第一台能量机器。</li>
+                    <li>骨针、鱼钩、弓箭：生态位被改写。</li>
+                    <li>容器与船：储存、携带和空间重编码。</li>
+                    <li>材料革命：从寻找材料到改造物质。</li>
+                    <li>发动机、电机、芯片：肌肉、动力、控制与认知逐层外包。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>镇厅物</h4>
+                  <p>阿舍利手斧，配一个现代 AI 芯片。开头与结尾并置，说明“工具外包”从手延伸到智能。</p>
+                  <h4>出口句</h4>
+                  <p>工具不是人类使用的外物，而是人类身体的扩展；每一次扩展都会重新组织社会。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-02" open>
+            <summary>
+              <span class="hall-num">02</span>
+              <span class="hall-title">
+                <h3>定居的代价</h3>
+                <p>农业、剩余与文明锁定</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：农业不是单向进步，而是把食物、人口、土地、疾病、阶层和国家能力绑在一起的系统切换。</div>
+                  <h4>单元骨架</h4>
+                  <ul class="mini-list">
+                    <li>驯化：人类不是发现农业，而是被农业驯化。</li>
+                    <li>剩余：粮仓是文明的第一个服务器。</li>
+                    <li>村落：定居让社会摩擦变高。</li>
+                    <li>土地测量：测量绳比刀剑更像国家开端。</li>
+                    <li>墓葬等级：死人暴露活人的不平等。</li>
+                    <li>疾病与城市：文明首先进入骨骼，也进入人口密度。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>镇厅物</h4>
+                  <p>驯化小麦/水稻、石磨盘、粮仓模型和一具显示营养与疾病压力的人骨。</p>
+                  <h4>出口句</h4>
+                  <p>农业让人类获得文明，也让人类被文明锁定。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-03" open>
+            <summary>
+              <span class="hall-num">03</span>
+              <span class="hall-title">
+                <h3>看不见的笼子</h3>
+                <p>文字、账本、法律与国家</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：国家不是先有皇帝、军队和疆域，再顺手发明文书；国家是在记录、计量、归档、征税、审判和身份识别中长出来的。</div>
+                  <h4>单元骨架</h4>
+                  <ul class="mini-list">
+                    <li>账本先于文学：文字的冷酷起源。</li>
+                    <li>印章与身份：谁有权说“这是我的”。</li>
+                    <li>甲骨文：向神提问，替王记录。</li>
+                    <li>罗塞塔石碑：翻译工具也是统治工具。</li>
+                    <li>汉谟拉比法典、秦制、罗马法：法律公开化、标准化、帝国化。</li>
+                    <li>现代护照、身份证、税表、数据库：人变成编号。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>镇厅物</h4>
+                  <p>一块普通行政泥板，而不是传奇纪念碑。真正的国家由普通文书推动。</p>
+                  <h4>出口句</h4>
+                  <p>泥板是最早的数据库，服务器是最新的泥板。未来国家的核心问题是谁能访问、修改、删除记录，以及拒绝被记录。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-04" open>
+            <summary>
+              <span class="hall-num">04</span>
+              <span class="hall-title">
+                <h3>神圣秩序</h3>
+                <p>死亡、权力、苦难、社群与宇宙</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：宗教不是文明的装饰品，而是人类处理终极不确定性的意义基础设施。</div>
+                  <h4>五个问题</h4>
+                  <ul class="mini-list">
+                    <li>我死后去哪里？死亡如何被重新接回秩序。</li>
+                    <li>谁有权统治我？暴力和税收如何获得神圣合法性。</li>
+                    <li>为什么好人会受苦？痛苦如何被放进可忍受叙事。</li>
+                    <li>我属于哪个共同体？朝圣、节日、圣物如何同步身体。</li>
+                    <li>宇宙有没有秩序？曼荼罗、星盘、历法如何构成世界模型。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>镇厅物</h4>
+                  <p>一组对照：木乃伊/祖先牌位/圣髑盒/佛教舍利容器/曼荼罗。重点不是“信不信神”，而是神圣系统如何组织死亡、合法性和共同体。</p>
+                  <h4>出口句</h4>
+                  <p>现代人不一定信神，但仍需要身份仪式、死亡纪念、英雄叙事、共同节日、心理慰藉和宇宙图像。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-05" open>
+            <summary>
+              <span class="hall-num">05</span>
+              <span class="hall-title">
+                <h3>可管理的暴力</h3>
+                <p>战争、帝国与边疆</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：文明不是消灭暴力，而是把暴力扩大、制度化、合法化、远程化。</div>
+                  <h4>单元骨架</h4>
+                  <ul class="mini-list">
+                    <li>部落冲突：暴力局部化。</li>
+                    <li>城邦战争：暴力组织化。</li>
+                    <li>帝国军队：暴力行政化。</li>
+                    <li>火药革命：暴力机械化。</li>
+                    <li>总体战：暴力工业化。</li>
+                    <li>核武器：暴力末日化。</li>
+                    <li>无人机与网络战：暴力远程化、抽象化。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>反英雄展品</h4>
+                  <p>军粮清单、户籍/征兵登记、铁路时刻表。它们比刀剑更能说明战争的后台。</p>
+                  <h4>出口句</h4>
+                  <p>战争的真正现代化，不是武器变强，而是距离越来越远、组织越来越细、责任越来越分散。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-06" open>
+            <summary>
+              <span class="hall-num">06</span>
+              <span class="hall-title">
+                <h3>连接世界</h3>
+                <p>贸易、货币、海洋与全球化</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：贸易不是“买卖东西”，而是把不同文明接入同一个时间、价格、风险、欲望和依赖网络。</div>
+                  <h4>网络骨架</h4>
+                  <ul class="mini-list">
+                    <li>草原网络：移动性先于道路。</li>
+                    <li>丝绸之路：绿洲、商人、信仰的接力系统。</li>
+                    <li>印度洋网络：季风就是基础设施。</li>
+                    <li>地中海网络：海把城市连成群体。</li>
+                    <li>大航海网络：贸易变成武装公司与全球帝国。</li>
+                    <li>工业全球化：蒸汽、铁路、电报、集装箱。</li>
+                    <li>数字全球化：从货物流到数据流。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>三件镇厅物</h4>
+                  <p>Pazyryk 墓葬中的丝绸/地毯组合、一枚美洲白银铸币、一个真实集装箱加一截海底光缆。</p>
+                  <h4>出口句</h4>
+                  <p>人类越文明，越不自足；越强大，越依赖远方；越全球化，越被看不见的节点支配。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-07" open>
+            <summary>
+              <span class="hall-num">07</span>
+              <span class="hall-title">
+                <h3>镜子、面具与自我</h3>
+                <p>艺术、身份与自我塑造</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：艺术不是“美的陈列”，而是人类制造身份、权力、身体、神圣和自我的形象技术史。</div>
+                  <h4>单元骨架</h4>
+                  <ul class="mini-list">
+                    <li>身体成为符号。</li>
+                    <li>权力变成永恒形象。</li>
+                    <li>理想身体被制造。</li>
+                    <li>人把自己放进宇宙。</li>
+                    <li>个体内心成为图像主题。</li>
+                    <li>真实感被机器复制。</li>
+                    <li>大众想象被工业化。</li>
+                    <li>每个人成为自己的策展人。</li>
+                    <li>AI 之后，脸还属于你吗？</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>镇厅物</h4>
+                  <p>旧石器维纳斯小像、法老像、亚述浮雕、希腊理想身体、山水画、蒙娜丽莎或自画像、相机、电影机、手机。</p>
+                  <h4>出口句</h4>
+                  <p>你以为你在看展，其实你也正在被记录、分类、呈现。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-08" open>
+            <summary>
+              <span class="hall-num">08</span>
+              <span class="hall-title">
+                <h3>自然成为公式</h3>
+                <p>科学革命与可计算世界</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：科学革命不是“知识变多”，而是自然从神话、经验和权威，变成可测量、可建模、可预测、可干预、可工程化的对象。</div>
+                  <h4>单元骨架</h4>
+                  <ul class="mini-list">
+                    <li>天空被数学化：历法、天文和跨文明知识转译。</li>
+                    <li>感官被机器扩展：望远镜与显微镜。</li>
+                    <li>宇宙被改写：从封闭宇宙到数学宇宙。</li>
+                    <li>自然被实验室化：真理从权威转向可重复。</li>
+                    <li>热、功与机器：自然规律转化为工业资本。</li>
+                    <li>生命被历史化、信息化、工程化。</li>
+                    <li>现实与智能被形式化：量子、计算机与 AI。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>核心展品</h4>
+                  <p>星盘、印度—阿拉伯数字手稿、望远镜、显微镜、牛顿《原理》、气泵、蒸汽机模型、达尔文《物种起源》、DNA 模型、GPU/AI 服务器。反直觉加一件：实验室记录本。</p>
+                  <h4>出口句</h4>
+                  <p>科学不断削弱人类关于自身特殊性的幻觉，同时给了人类近乎神一样的改造能力。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-09" open>
+            <summary>
+              <span class="hall-num">09</span>
+              <span class="hall-title">
+                <h3>被调度的人</h3>
+                <p>机器、资本与大众社会</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：现代性不是人类突然更自由，而是人类被接入更大、更快、更抽象的系统。</div>
+                  <h4>单元骨架</h4>
+                  <ul class="mini-list">
+                    <li>机器吞下手工劳动。</li>
+                    <li>铁路、时钟与被同步的世界。</li>
+                    <li>资本交易未来：股票、债券、保险、期货。</li>
+                    <li>工人被纪律化，也开始集体要求权利。</li>
+                    <li>国家识别个人：权利与可管理性绑定。</li>
+                    <li>媒体制造公众，广告制造欲望。</li>
+                    <li>计算机与智能手机把个人网络化。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>镇厅物</h4>
+                  <p>铁路时刻表。它看起来普通，却代表现代社会最深的变化：世界开始按统一时间被协调。</p>
+                  <h4>出口句</h4>
+                  <p>现代文明最真实的博物馆，不在展柜里，而在便利店、机场、工厂、手机屏幕和你的日历里。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="hall" id="hall-10" open>
+            <summary>
+              <span class="hall-num">10</span>
+              <span class="hall-title">
+                <h3>边界之外</h3>
+                <p>文明获得神力之后</p>
+              </span>
+            </summary>
+            <div class="hall-body">
+              <div class="hall-grid">
+                <div>
+                  <div class="tagline">核心命题：第十厅不是未来科技馆，而是整座文明博物馆的审判厅。前九厅讲人类如何获得能力，第十厅问这些能力是否超过我们的治理、伦理和意义系统。</div>
+                  <h4>六个边界</h4>
+                  <ul class="mini-list">
+                    <li>地球边界：人类第一次从外部看见自己。</li>
+                    <li>自毁边界：人类拥有终结自身的能力。</li>
+                    <li>地质边界：人类成为行星级力量。</li>
+                    <li>生命边界：人类开始改写自身。</li>
+                    <li>智能边界：人类把认知外包给机器。</li>
+                    <li>宇宙边界：人类向非人类解释自己。</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>镇厅物</h4>
+                  <p>Voyager 金唱片复制品。不是阿波罗，也不是 AI，而是一件向未知他者解释“我们是谁”的文明自画像。</p>
+                  <h4>出口句</h4>
+                  <p>人类最大的问题不再是能不能做到，而是做到之后是否还能解释、限制和承担。</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="treasures">
+          <h2>20 条文明线索</h2>
+          <p>原讨论中有“20 件镇馆之宝”清单。整理后更适合叫“20 条文明线索”：每件物都不只是名物，而是一个机制入口。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>线索</th>
+                <th>代表机制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>阿舍利手斧</td><td>身体外包与标准化工具。</td></tr>
+              <tr><td>2</td><td>拉斯科洞穴壁画复制空间</td><td>符号、记忆、仪式和世界表征。</td></tr>
+              <tr><td>3</td><td>维伦多夫维纳斯</td><td>身体、繁殖、性别和审美的早期象征。</td></tr>
+              <tr><td>4</td><td>哥贝克力石阵 T 形柱复制件</td><td>宗教性建筑挑战“先农业后神庙”的线性模型。</td></tr>
+              <tr><td>5</td><td>驯化小麦/水稻与石磨盘</td><td>定居、剩余、阶层、疾病和税收的文明锁定。</td></tr>
+              <tr><td>6</td><td>楔形文字泥板</td><td>文字作为账本、行政和交易工具。</td></tr>
+              <tr><td>7</td><td>甲骨文</td><td>占卜、祖先、王权、战争和文字的结合。</td></tr>
+              <tr><td>8</td><td>汉谟拉比法典石碑</td><td>法律、王权、神圣性和社会秩序公开化。</td></tr>
+              <tr><td>9</td><td>罗塞塔石碑</td><td>文字破译、帝国行政、东方学和殖民争议。</td></tr>
+              <tr><td>10</td><td>秦始皇兵马俑中的军吏俑</td><td>统一帝国、军功制度、来世政治和标准化生产。</td></tr>
+              <tr><td>11</td><td>帕特农神庙雕塑</td><td>古典审美、城邦政治、帝国收藏与归还争议。</td></tr>
+              <tr><td>12</td><td>阿育王石柱/铭文复制件</td><td>帝国道德、佛法、行政和公共传播。</td></tr>
+              <tr><td>13</td><td>《金刚经》868 年印本</td><td>宗教、印刷、纸张、功德经济和知识复制。</td></tr>
+              <tr><td>14</td><td>古腾堡圣经</td><td>机械活字、宗教改革、知识扩散和欧洲现代性。</td></tr>
+              <tr><td>15</td><td>明清青花瓷与西班牙白银组合</td><td>美洲白银、马尼拉大帆船、中国制造、欧洲消费。</td></tr>
+              <tr><td>16</td><td>贝宁青铜器</td><td>非洲王权艺术、铸造技术、殖民掠夺和文物归还。</td></tr>
+              <tr><td>17</td><td>瓦特/Boulton & Watt 蒸汽机</td><td>能源转换、工业资本主义和机器时代。</td></tr>
+              <tr><td>18</td><td>Stephenson’s Rocket</td><td>铁路、标准时间、空间压缩和速度革命。</td></tr>
+              <tr><td>19</td><td>集装箱</td><td>标准化、港口、供应链、全球分工和劳动套利。</td></tr>
+              <tr><td>20</td><td>Apollo 11 “Columbia” 指令舱 + AI 芯片</td><td>离开地球与外包智能的并置。</td></tr>
+            </tbody>
+          </table>
+          <div class="callout amber">
+            <strong>整理建议：</strong>后续正式网站不必机械保留“20 件镇馆之宝”。更强的版本是“20 个文明场景”：场景 + 物品群 + 关系网络 + 争议说明。
+          </div>
+        </section>
+
+        <section id="routes">
+          <h2>文明时间轴</h2>
+          <div class="grid two">
+            <div class="panel">
+              <h3>路线 A：人类能力放大史</h3>
+              <p>从手斧、火、农业、文字、国家、宗教、战争、贸易、科学、工业系统一路走到 AI 与太空。适合大众首访，强调人类如何一步步获得更大能力。</p>
+              <p><strong>观后感：</strong>人类真强大，但每次放大能力都会带来新的代价。</p>
+            </div>
+            <div class="panel">
+              <h3>路线 B：文明作为操作系统</h3>
+              <p>跳过名物崇拜，专看能量、信息、组织、信任、暴力、交换、身份、知识、资本、边界这十个系统如何运行。适合深度观众和网站的高级浏览模式。</p>
+              <p><strong>观后感：</strong>原来我每天都活在这些系统里。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="next">
+          <h2>下一步</h2>
+          <div class="callout rose">
+            <strong>注意：</strong>这份文件是从讨论中提取的策展骨架，不是最终事实校对版。涉及具体文物年代、馆藏归属、实物调取可能性和版权图片时，需要逐项查证。
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>阶段</th>
+                <th>要做什么</th>
+                <th>产出</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. 信息架构</td>
+                <td>把十厅、单元、展品、机制、争议、来源做成结构化数据。</td>
+                <td>JSON/CSV 内容模型。</td>
+              </tr>
+              <tr>
+                <td>2. 文物校验</td>
+                <td>核对每件文物的年代、收藏机构、公开图像许可和争议背景。</td>
+                <td>可发布的展品资料卡。</td>
+              </tr>
+              <tr>
+                <td>3. 视觉原型</td>
+                <td>从 GitBook 文档升级为真正的网站体验：时间线、地图、知识图谱、展品详情页。</td>
+                <td>交互式网站原型。</td>
+              </tr>
+              <tr>
+                <td>4. 叙事打磨</td>
+                <td>为每厅写入口墙、转场词、展柜说明、出口问题。</td>
+                <td>策展脚本。</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="sources">
+          <h2>来源链接</h2>
+          <p>以下为本次整理使用的 ChatGPT 分享页。内容已经在本地抽取和去重，当前 HTML 只保留压缩后的骨架。</p>
+          <ol class="source-list">
+            <li><a href="https://chatgpt.com/share/6a34c681-d284-83ec-b3a9-c45ad34d8988">世界博物馆镇馆之宝</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c6d5-3dd4-83ec-9117-631d24234344">第一厅：工具</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c6e6-3d9c-83ec-9cc5-06666a962977">第二厅：农业</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c6af-c4f0-83ec-baf0-1379ceab4f73">第三厅：国家</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c6f8-0a90-83ec-a14f-271eb4b7bbdb">第四厅：宗教</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c725-3c2c-83ec-a04a-ece8217c7327">第五厅：战争</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c714-eb50-83ec-a2d3-7105e1530eed">第六厅：贸易</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c704-f8f0-83ec-ade8-bfddb497f694">第七厅：艺术</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c694-6c8c-83ec-ae01-9f51db7972dc">第八厅：科学</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c6c5-43dc-83ec-8319-31e2ab7b2e6c">第九厅：资本</a></li>
+            <li><a href="https://chatgpt.com/share/6a34c671-78c4-83ec-81da-3d52a49687f4">第十厅：未来</a></li>
+          </ol>
+        </section>
+
+        <footer class="footer">
+          <p>本文件保留策展讨论的核心结构，删去了重复铺垫和临时对话。若进入产品化阶段，建议把十厅内容拆成数据驱动页面，并为每件展品补充权威来源、图片许可、争议说明和替代展品方案。</p>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const nav = document.querySelectorAll("#sidebarNav a");
+    const search = document.getElementById("navSearch");
+    const halls = document.querySelectorAll("details.hall");
+
+    search.addEventListener("input", () => {
+      const value = search.value.trim().toLowerCase();
+      nav.forEach((link) => {
+        const text = link.textContent.toLowerCase();
+        link.style.display = text.includes(value) ? "block" : "none";
+      });
+    });
+
+    document.getElementById("expandAll").addEventListener("click", () => {
+      halls.forEach((hall) => {
+        hall.open = true;
+      });
+    });
+
+    document.getElementById("collapseAll").addEventListener("click", () => {
+      halls.forEach((hall) => {
+        hall.open = false;
+      });
+    });
+
+    const sections = Array.from(nav)
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          nav.forEach((link) => link.classList.remove("active"));
+          const active = document.querySelector(`#sidebarNav a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add("active");
+        });
+      },
+      { rootMargin: "-20% 0px -72% 0px", threshold: 0.01 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>

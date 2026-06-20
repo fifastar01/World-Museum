@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="良渚 的文明线索图">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#17130f"/>
+      <stop offset="0.56" stop-color="#3b3024"/>
+      <stop offset="1" stop-color="#f2dfb8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="54%">
+      <stop offset="0" stop-color="hsl(95 78% 72%)" stop-opacity="0.7"/>
+      <stop offset="0.55" stop-color="#b7791f" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <path d="M96 618 C280 528 456 672 635 586 C790 512 924 514 1104 602 L1104 732 L96 732 Z" fill="#16120e" opacity="0.72"/>
+  <ellipse cx="600" cy="610" rx="410" ry="62" fill="#0d0b08" opacity="0.36" filter="url(#soft)"/>
+  <g transform="translate(600 390) rotate(11)">
+    <path d="M-133 85 C-187 -65, -47 -85, 0 -119 C47 -85, 187 -65, 133 85 C61 119, -61 119, -133 85 Z" fill="#e7d5ad" opacity="0.92"/>
+    <path d="M0 -105 C-47 -42.5, -65 42.5, 0 99 C65 42.5, 47 -42.5, 0 -105 Z" fill="#b7791f" opacity="0.34"/>
+    <circle cx="-95" cy="47" r="23.5" fill="#fff2cf" opacity="0.55"/>
+    <circle cx="99" cy="-23.5" r="19.583333333333336" fill="#1a1510" opacity="0.32"/>
+  </g>
+  <g opacity="0.38">
+    <path d="M168 168 H1032" stroke="#f6e7c2" stroke-width="2"/>
+    <path d="M168 632 H1032" stroke="#f6e7c2" stroke-width="2"/>
+    <circle cx="168" cy="168" r="7" fill="#f6e7c2"/>
+    <circle cx="1032" cy="632" r="7" fill="#f6e7c2"/>
+  </g>
+</svg>
